@@ -1,0 +1,475 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/telecom-catalog.schema.json",
+  "title": "TelecomProductCatalog",
+  "description": "Logical JSON Schema for a TMF620/633/634-aligned telecom product catalog covering plans, devices, services, and equipment.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["catalogs"],
+  "properties": {
+    "catalogs": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/Catalog" }
+    },
+    "productSpecifications": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/ProductSpecification" }
+    },
+    "productOfferings": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/ProductOffering" }
+    },
+    "serviceSpecifications": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/ServiceSpecification" }
+    },
+    "resourceSpecifications": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/ResourceSpecification" }
+    },
+    "compatibilityRules": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/CompatibilityRule" }
+    },
+    "eligibilityRules": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/EligibilityRule" }
+    }
+  },
+  "$defs": {
+    "TimePeriod": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "startDateTime": { "type": "string", "format": "date-time" },
+        "endDateTime": { "type": "string", "format": "date-time" }
+      }
+    },
+    "Money": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "unit"],
+      "properties": {
+        "value": { "type": "number" },
+        "unit": { "type": "string", "minLength": 3, "maxLength": 3 }
+      }
+    },
+    "EntityRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id"],
+      "properties": {
+        "id": { "type": "string" },
+        "href": { "type": "string", "format": "uri" },
+        "name": { "type": "string" },
+        "@referredType": { "type": "string" }
+      }
+    },
+    "LifecycleStatus": {
+      "type": "string",
+      "enum": ["InDesign", "Test", "Active", "Retired", "Obsolete"]
+    },
+    "CharacteristicValue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value"],
+      "properties": {
+        "value": {},
+        "unitOfMeasure": { "type": "string" },
+        "isDefault": { "type": "boolean" },
+        "validFor": { "$ref": "#/$defs/TimePeriod" }
+      }
+    },
+    "Characteristic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "valueType"],
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "valueType": {
+          "type": "string",
+          "enum": ["string", "number", "boolean", "object", "array"]
+        },
+        "configurable": { "type": "boolean" },
+        "minCardinality": { "type": "integer", "minimum": 0 },
+        "maxCardinality": { "type": "integer", "minimum": 0 },
+        "extensible": { "type": "boolean" },
+        "regex": { "type": "string" },
+        "characteristicValueSpecification": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/CharacteristicValue" }
+        }
+      }
+    },
+    "Catalog": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "catalogType"],
+      "properties": {
+        "id": { "type": "string" },
+        "href": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "catalogType": {
+          "type": "string",
+          "enum": ["product", "service", "resource"]
+        },
+        "lifecycleStatus": { "$ref": "#/$defs/LifecycleStatus" },
+        "version": { "type": "string" },
+        "validFor": { "$ref": "#/$defs/TimePeriod" },
+        "category": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Category" }
+        }
+      }
+    },
+    "Category": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name"],
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "isRoot": { "type": "boolean" },
+        "lifecycleStatus": { "$ref": "#/$defs/LifecycleStatus" },
+        "parentId": { "type": "string" },
+        "subCategory": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Category" }
+        },
+        "productOffering": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/EntityRef" }
+        }
+      }
+    },
+    "ProductSpecification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "@type"],
+      "properties": {
+        "id": { "type": "string" },
+        "href": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "brand": { "type": "string" },
+        "productNumber": { "type": "string" },
+        "@type": {
+          "type": "string",
+          "enum": [
+            "PlanProductSpecification",
+            "DeviceProductSpecification",
+            "EquipmentProductSpecification",
+            "ServiceProductSpecification",
+            "ProductSpecification"
+          ]
+        },
+        "isBundle": { "type": "boolean" },
+        "lifecycleStatus": { "$ref": "#/$defs/LifecycleStatus" },
+        "version": { "type": "string" },
+        "validFor": { "$ref": "#/$defs/TimePeriod" },
+        "productSpecCharacteristic": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Characteristic" }
+        },
+        "productSpecificationRelationship": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["relationshipType", "productSpecification"],
+            "properties": {
+              "relationshipType": {
+                "type": "string",
+                "enum": [
+                  "migration",
+                  "substitution",
+                  "dependency",
+                  "exclusivity",
+                  "recommendation"
+                ]
+              },
+              "productSpecification": { "$ref": "#/$defs/EntityRef" },
+              "validFor": { "$ref": "#/$defs/TimePeriod" }
+            }
+          }
+        },
+        "serviceSpecification": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/EntityRef" }
+        },
+        "resourceSpecification": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/EntityRef" }
+        }
+      }
+    },
+    "ProductOfferingPrice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "priceType", "price"],
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "priceType": {
+          "type": "string",
+          "enum": ["oneTime", "recurring", "usage", "discount"]
+        },
+        "recurringChargePeriodType": {
+          "type": "string",
+          "enum": ["day", "week", "month", "year"]
+        },
+        "recurringChargePeriodLength": { "type": "integer", "minimum": 1 },
+        "unitOfMeasure": { "type": "string" },
+        "percentage": { "type": "number" },
+        "price": { "$ref": "#/$defs/Money" },
+        "validFor": { "$ref": "#/$defs/TimePeriod" },
+        "lifecycleStatus": { "$ref": "#/$defs/LifecycleStatus" }
+      }
+    },
+    "ProductOfferingTerm": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "duration": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["amount", "units"],
+          "properties": {
+            "amount": { "type": "integer" },
+            "units": {
+              "type": "string",
+              "enum": ["day", "week", "month", "year"]
+            }
+          }
+        }
+      }
+    },
+    "BundledProductOffering": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id"],
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "href": { "type": "string" },
+        "lifecycleStatus": { "$ref": "#/$defs/LifecycleStatus" },
+        "bundledProductOfferingOption": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "numberRelOfferLowerLimit": { "type": "integer", "minimum": 0 },
+            "numberRelOfferUpperLimit": { "type": "integer", "minimum": 0 },
+            "numberRelOfferDefault": { "type": "integer", "minimum": 0 }
+          }
+        }
+      }
+    },
+    "ProductOffering": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name"],
+      "properties": {
+        "id": { "type": "string" },
+        "href": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "isBundle": { "type": "boolean" },
+        "isSellable": { "type": "boolean" },
+        "lifecycleStatus": { "$ref": "#/$defs/LifecycleStatus" },
+        "version": { "type": "string" },
+        "validFor": { "$ref": "#/$defs/TimePeriod" },
+        "productSpecification": { "$ref": "#/$defs/EntityRef" },
+        "bundledProductOffering": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/BundledProductOffering" }
+        },
+        "productOfferingPrice": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/ProductOfferingPrice" }
+        },
+        "productOfferingTerm": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/ProductOfferingTerm" }
+        },
+        "category": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/EntityRef" }
+        },
+        "channel": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/EntityRef" }
+        },
+        "marketSegment": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/EntityRef" }
+        },
+        "place": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/EntityRef" }
+        },
+        "prodSpecCharValueUse": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "productSpecCharacteristicValue"],
+            "properties": {
+              "name": { "type": "string" },
+              "valueType": { "type": "string" },
+              "minCardinality": { "type": "integer" },
+              "maxCardinality": { "type": "integer" },
+              "productSpecCharacteristicValue": {
+                "type": "array",
+                "items": { "$ref": "#/$defs/CharacteristicValue" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "ServiceSpecification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "@type"],
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "@type": {
+          "type": "string",
+          "enum": [
+            "CustomerFacingServiceSpecification",
+            "ResourceFacingServiceSpecification"
+          ]
+        },
+        "isBundle": { "type": "boolean" },
+        "lifecycleStatus": { "$ref": "#/$defs/LifecycleStatus" },
+        "version": { "type": "string" },
+        "specCharacteristic": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Characteristic" }
+        },
+        "resourceSpecification": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/EntityRef" }
+        },
+        "serviceSpecRelationship": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["relationshipType", "serviceSpecification"],
+            "properties": {
+              "relationshipType": {
+                "type": "string",
+                "enum": ["migration", "dependency", "exclusivity", "realization"]
+              },
+              "serviceSpecification": { "$ref": "#/$defs/EntityRef" }
+            }
+          }
+        }
+      }
+    },
+    "ResourceSpecification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "@type"],
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "@type": {
+          "type": "string",
+          "enum": [
+            "PhysicalResourceSpecification",
+            "LogicalResourceSpecification"
+          ]
+        },
+        "category": { "type": "string" },
+        "vendor": { "type": "string" },
+        "model": { "type": "string" },
+        "part": { "type": "string" },
+        "sku": { "type": "string" },
+        "isBundle": { "type": "boolean" },
+        "lifecycleStatus": { "$ref": "#/$defs/LifecycleStatus" },
+        "version": { "type": "string" },
+        "resourceSpecCharacteristic": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Characteristic" }
+        }
+      }
+    },
+    "CompatibilityRule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "ruleType",
+        "subjectEntityType",
+        "subjectId",
+        "targetEntityType",
+        "targetId"
+      ],
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "ruleType": {
+          "type": "string",
+          "enum": ["REQUIRES", "REQUIRES_MUTUAL", "EXCLUDES", "COMPATIBLE"]
+        },
+        "subjectEntityType": {
+          "type": "string",
+          "enum": ["ProductOffering", "ProductSpecification", "ProductLine"]
+        },
+        "subjectId": { "type": "string" },
+        "targetEntityType": {
+          "type": "string",
+          "enum": ["ProductOffering", "ProductSpecification", "ProductLine"]
+        },
+        "targetId": { "type": "string" },
+        "validFor": { "$ref": "#/$defs/TimePeriod" },
+        "lifecycleStatus": { "$ref": "#/$defs/LifecycleStatus" }
+      }
+    },
+    "EligibilityRule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "offeringId", "criteria"],
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "offeringId": { "type": "string" },
+        "matchMode": { "type": "string", "enum": ["ALL", "ANY"] },
+        "criteria": {
+          "type": "object",
+          "description": "Opaque policy object evaluated by qualification (TMF679).",
+          "additionalProperties": true,
+          "properties": {
+            "marketSegment": { "type": "array", "items": { "type": "string" } },
+            "channel": { "type": "array", "items": { "type": "string" } },
+            "region": { "type": "array", "items": { "type": "string" } },
+            "customerType": { "type": "array", "items": { "type": "string" } },
+            "minCreditScore": { "type": "number" },
+            "requiresExistingOffering": {
+              "type": "array",
+              "items": { "type": "string" }
+            }
+          }
+        },
+        "validFor": { "$ref": "#/$defs/TimePeriod" },
+        "lifecycleStatus": { "$ref": "#/$defs/LifecycleStatus" }
+      }
+    }
+  }
+}

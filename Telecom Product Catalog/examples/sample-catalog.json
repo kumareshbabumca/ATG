@@ -1,0 +1,399 @@
+{
+  "catalogs": [
+    {
+      "id": "cat-consumer-mobile",
+      "name": "Consumer Mobile Catalog",
+      "catalogType": "product",
+      "lifecycleStatus": "Active",
+      "version": "2026.1",
+      "category": [
+        {
+          "id": "cat-plans",
+          "name": "Mobile Plans",
+          "isRoot": true,
+          "lifecycleStatus": "Active",
+          "productOffering": [
+            { "id": "off-unlimited-5g-family", "name": "Unlimited 5G Family 24mo" }
+          ]
+        },
+        {
+          "id": "cat-devices",
+          "name": "Handsets",
+          "isRoot": true,
+          "lifecycleStatus": "Active",
+          "productOffering": [
+            { "id": "off-iphone16-128-black", "name": "iPhone 16 128GB Black" }
+          ]
+        },
+        {
+          "id": "cat-equipment",
+          "name": "Home Equipment",
+          "isRoot": true,
+          "lifecycleStatus": "Active",
+          "productOffering": [
+            { "id": "off-wifi6-router-rental", "name": "Wi-Fi 6 Mesh Router Rental" }
+          ]
+        }
+      ]
+    }
+  ],
+  "productSpecifications": [
+    {
+      "id": "ps-mobile-postpaid-unlimited",
+      "name": "Mobile Postpaid Unlimited",
+      "brand": "TelecomCo",
+      "productNumber": "PLAN-MOB-UNL",
+      "@type": "PlanProductSpecification",
+      "lifecycleStatus": "Active",
+      "version": "3",
+      "productSpecCharacteristic": [
+        {
+          "name": "dataAllowanceGB",
+          "valueType": "string",
+          "configurable": false,
+          "characteristicValueSpecification": [{ "value": "Unlimited" }]
+        },
+        {
+          "name": "networkGeneration",
+          "valueType": "string",
+          "configurable": false,
+          "characteristicValueSpecification": [{ "value": "5G", "isDefault": true }]
+        },
+        {
+          "name": "voiceMinutes",
+          "valueType": "string",
+          "configurable": false,
+          "characteristicValueSpecification": [{ "value": "Unlimited" }]
+        }
+      ],
+      "serviceSpecification": [
+        { "id": "ss-mobile-access-cfs", "name": "Mobile Access CFS", "@referredType": "CustomerFacingServiceSpecification" }
+      ]
+    },
+    {
+      "id": "ps-iphone16",
+      "name": "Apple iPhone 16",
+      "brand": "Apple",
+      "productNumber": "DEV-IP16",
+      "@type": "DeviceProductSpecification",
+      "lifecycleStatus": "Active",
+      "version": "1",
+      "productSpecCharacteristic": [
+        {
+          "name": "storageGB",
+          "valueType": "number",
+          "configurable": true,
+          "minCardinality": 1,
+          "maxCardinality": 1,
+          "characteristicValueSpecification": [
+            { "value": 128, "unitOfMeasure": "GB", "isDefault": true },
+            { "value": 256, "unitOfMeasure": "GB" },
+            { "value": 512, "unitOfMeasure": "GB" }
+          ]
+        },
+        {
+          "name": "color",
+          "valueType": "string",
+          "configurable": true,
+          "minCardinality": 1,
+          "maxCardinality": 1,
+          "characteristicValueSpecification": [
+            { "value": "Black", "isDefault": true },
+            { "value": "White" },
+            { "value": "Teal" }
+          ]
+        },
+        {
+          "name": "networkGeneration",
+          "valueType": "string",
+          "configurable": false,
+          "characteristicValueSpecification": [{ "value": "5G" }]
+        }
+      ],
+      "resourceSpecification": [
+        { "id": "rs-iphone16-physical", "name": "iPhone 16 Physical", "@referredType": "PhysicalResourceSpecification" }
+      ]
+    },
+    {
+      "id": "ps-wifi6-mesh-router",
+      "name": "Wi-Fi 6 Mesh Router",
+      "brand": "TelecomCo",
+      "productNumber": "EQ-WIFI6-MESH",
+      "@type": "EquipmentProductSpecification",
+      "lifecycleStatus": "Active",
+      "version": "2",
+      "productSpecCharacteristic": [
+        {
+          "name": "wifiStandard",
+          "valueType": "string",
+          "configurable": false,
+          "characteristicValueSpecification": [{ "value": "Wi-Fi 6" }]
+        },
+        {
+          "name": "ownershipModel",
+          "valueType": "string",
+          "configurable": false,
+          "characteristicValueSpecification": [
+            { "value": "rental", "isDefault": true },
+            { "value": "sale" }
+          ]
+        }
+      ],
+      "resourceSpecification": [
+        { "id": "rs-wifi6-router-physical", "name": "Wi-Fi 6 Router Physical", "@referredType": "PhysicalResourceSpecification" }
+      ]
+    }
+  ],
+  "productOfferings": [
+    {
+      "id": "off-unlimited-5g-family",
+      "name": "Unlimited 5G Family 24mo",
+      "description": "Unlimited voice, SMS and 5G data with optional handset.",
+      "isBundle": true,
+      "isSellable": true,
+      "lifecycleStatus": "Active",
+      "version": "1",
+      "productSpecification": {
+        "id": "ps-mobile-postpaid-unlimited",
+        "name": "Mobile Postpaid Unlimited"
+      },
+      "bundledProductOffering": [
+        {
+          "id": "off-sim-profile",
+          "name": "eSIM / Physical SIM",
+          "bundledProductOfferingOption": {
+            "numberRelOfferLowerLimit": 1,
+            "numberRelOfferUpperLimit": 1,
+            "numberRelOfferDefault": 1
+          }
+        },
+        {
+          "id": "off-iphone16-128-black",
+          "name": "iPhone 16 128GB Black",
+          "bundledProductOfferingOption": {
+            "numberRelOfferLowerLimit": 0,
+            "numberRelOfferUpperLimit": 1,
+            "numberRelOfferDefault": 0
+          }
+        }
+      ],
+      "productOfferingPrice": [
+        {
+          "id": "price-unl-mrc",
+          "name": "Monthly plan charge",
+          "priceType": "recurring",
+          "recurringChargePeriodType": "month",
+          "recurringChargePeriodLength": 1,
+          "price": { "value": 999, "unit": "INR" },
+          "lifecycleStatus": "Active"
+        },
+        {
+          "id": "price-unl-activation",
+          "name": "Activation fee",
+          "priceType": "oneTime",
+          "price": { "value": 0, "unit": "INR" },
+          "lifecycleStatus": "Active"
+        }
+      ],
+      "productOfferingTerm": [
+        {
+          "name": "24-month contract",
+          "description": "Early termination fee may apply.",
+          "duration": { "amount": 24, "units": "month" }
+        }
+      ],
+      "channel": [{ "id": "ch-app", "name": "Mobile App" }, { "id": "ch-store", "name": "Retail Store" }],
+      "marketSegment": [{ "id": "seg-consumer", "name": "Consumer" }]
+    },
+    {
+      "id": "off-iphone16-128-black",
+      "name": "iPhone 16 128GB Black",
+      "isBundle": false,
+      "isSellable": true,
+      "lifecycleStatus": "Active",
+      "version": "1",
+      "productSpecification": { "id": "ps-iphone16", "name": "Apple iPhone 16" },
+      "prodSpecCharValueUse": [
+        {
+          "name": "storageGB",
+          "valueType": "number",
+          "minCardinality": 1,
+          "maxCardinality": 1,
+          "productSpecCharacteristicValue": [{ "value": 128, "unitOfMeasure": "GB" }]
+        },
+        {
+          "name": "color",
+          "valueType": "string",
+          "minCardinality": 1,
+          "maxCardinality": 1,
+          "productSpecCharacteristicValue": [{ "value": "Black" }]
+        }
+      ],
+      "productOfferingPrice": [
+        {
+          "id": "price-ip16-otc",
+          "name": "Device purchase price",
+          "priceType": "oneTime",
+          "price": { "value": 79900, "unit": "INR" },
+          "lifecycleStatus": "Active"
+        }
+      ]
+    },
+    {
+      "id": "off-wifi6-router-rental",
+      "name": "Wi-Fi 6 Mesh Router Rental",
+      "isBundle": false,
+      "isSellable": true,
+      "lifecycleStatus": "Active",
+      "version": "1",
+      "productSpecification": { "id": "ps-wifi6-mesh-router", "name": "Wi-Fi 6 Mesh Router" },
+      "productOfferingPrice": [
+        {
+          "id": "price-router-rent",
+          "name": "Monthly rental",
+          "priceType": "recurring",
+          "recurringChargePeriodType": "month",
+          "recurringChargePeriodLength": 1,
+          "price": { "value": 149, "unit": "INR" },
+          "lifecycleStatus": "Active"
+        }
+      ]
+    },
+    {
+      "id": "off-sim-profile",
+      "name": "eSIM / Physical SIM",
+      "isBundle": false,
+      "isSellable": false,
+      "lifecycleStatus": "Active",
+      "version": "1",
+      "productSpecification": {
+        "id": "ps-sim",
+        "name": "SIM Profile"
+      }
+    }
+  ],
+  "serviceSpecifications": [
+    {
+      "id": "ss-mobile-access-cfs",
+      "name": "Mobile Access CFS",
+      "@type": "CustomerFacingServiceSpecification",
+      "lifecycleStatus": "Active",
+      "version": "2",
+      "specCharacteristic": [
+        {
+          "name": "qosClass",
+          "valueType": "string",
+          "characteristicValueSpecification": [{ "value": "standard" }, { "value": "premium" }]
+        }
+      ],
+      "serviceSpecRelationship": [
+        {
+          "relationshipType": "realization",
+          "serviceSpecification": {
+            "id": "ss-5g-core-rfs",
+            "name": "5G Core Access RFS",
+            "@referredType": "ResourceFacingServiceSpecification"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ss-5g-core-rfs",
+      "name": "5G Core Access RFS",
+      "@type": "ResourceFacingServiceSpecification",
+      "lifecycleStatus": "Active",
+      "version": "2",
+      "resourceSpecification": [
+        { "id": "rs-sim-logical", "name": "SIM Profile", "@referredType": "LogicalResourceSpecification" }
+      ]
+    }
+  ],
+  "resourceSpecifications": [
+    {
+      "id": "rs-iphone16-physical",
+      "name": "iPhone 16 Physical",
+      "@type": "PhysicalResourceSpecification",
+      "category": "Handset",
+      "vendor": "Apple",
+      "model": "iPhone 16",
+      "part": "A3081",
+      "sku": "IP16-BASE",
+      "lifecycleStatus": "Active",
+      "version": "1",
+      "resourceSpecCharacteristic": [
+        {
+          "name": "imeiRequired",
+          "valueType": "boolean",
+          "characteristicValueSpecification": [{ "value": true }]
+        }
+      ]
+    },
+    {
+      "id": "rs-wifi6-router-physical",
+      "name": "Wi-Fi 6 Router Physical",
+      "@type": "PhysicalResourceSpecification",
+      "category": "CPE",
+      "vendor": "TelecomCo OEM",
+      "model": "Mesh-AX5400",
+      "part": "AX5400-01",
+      "sku": "CPE-AX5400",
+      "lifecycleStatus": "Active",
+      "version": "1"
+    },
+    {
+      "id": "rs-sim-logical",
+      "name": "SIM Profile",
+      "@type": "LogicalResourceSpecification",
+      "category": "SIM",
+      "lifecycleStatus": "Active",
+      "version": "1",
+      "resourceSpecCharacteristic": [
+        {
+          "name": "formFactor",
+          "valueType": "string",
+          "characteristicValueSpecification": [
+            { "value": "eSIM" },
+            { "value": "nanoSIM", "isDefault": true }
+          ]
+        }
+      ]
+    }
+  ],
+  "compatibilityRules": [
+    {
+      "id": "rule-unl-requires-5g-device",
+      "name": "Unlimited 5G requires 5G device",
+      "ruleType": "REQUIRES",
+      "subjectEntityType": "ProductOffering",
+      "subjectId": "off-unlimited-5g-family",
+      "targetEntityType": "ProductSpecification",
+      "targetId": "ps-iphone16",
+      "description": "If a device is selected with the Unlimited 5G plan, it must be 5G-capable (enforced via compatible device specs).",
+      "lifecycleStatus": "Active"
+    },
+    {
+      "id": "rule-router-requires-fiber",
+      "name": "Router rental compatible with fiber plans",
+      "ruleType": "COMPATIBLE",
+      "subjectEntityType": "ProductOffering",
+      "subjectId": "off-wifi6-router-rental",
+      "targetEntityType": "ProductOffering",
+      "targetId": "off-fiber-1gbps",
+      "lifecycleStatus": "Active"
+    }
+  ],
+  "eligibilityRules": [
+    {
+      "id": "elig-unl-consumer-app",
+      "name": "Unlimited 5G Family consumer channels",
+      "offeringId": "off-unlimited-5g-family",
+      "matchMode": "ALL",
+      "criteria": {
+        "marketSegment": ["Consumer"],
+        "channel": ["Mobile App", "Retail Store"],
+        "customerType": ["Individual"]
+      },
+      "lifecycleStatus": "Active"
+    }
+  ]
+}
